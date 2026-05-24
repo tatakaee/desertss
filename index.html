@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="დესერტების რეცეფტები - შეიძინეთ და მიიღეთ სრული რეცეფტი">
+<title>🍰 სამზარეულო</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+Georgian:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FDF8F3;
+  --surface: #FFFFFF;
+  --border: #EDE8E0;
+  --text: #1C1814;
+  --muted: #7A7068;
+  --accent: #C85A2E;
+  --accent2: #E8A87C;
+  --accent-light: #FDF0E8;
+  --green: #2C5F2E;
+  --green-light: #EAF3DE;
+  --shadow: 0 4px 20px rgba(0,0,0,0.07);
+  --r: 14px;
+  --r-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans Georgian', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); text-decoration: none; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: var(--r-sm);
+  font-family: inherit; font-size: 0.875rem;
+  cursor: pointer; transition: all 0.15s;
+  border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+}
+.btn:hover { background: var(--bg); }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-primary:hover { background: #a8461e; border-color: #a8461e; }
+.btn-green { background: var(--green); color: white; border-color: var(--green); }
+.btn-green:hover { background: #1e4420; }
+.btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+.btn-full { width: 100%; justify-content: center; padding: 12px; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #3d1a0a 0%, var(--accent) 60%, var(--accent2) 100%);
+  color: white; text-align: center; padding: 5rem 2rem 4rem;
+}
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.1rem; opacity: 0.85; max-width: 520px; margin: 0 auto 2rem; line-height: 1.7; }
+.hero-badge {
+  display: inline-block; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 1.5rem;
+}
+
+/* FILTER */
+.filter-bar {
+  padding: 1.25rem 2rem; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+.filter-bar input, .filter-bar select {
+  padding: 9px 14px; border: 1px solid var(--border);
+  border-radius: var(--r-sm); font-family: inherit; font-size: 0.875rem;
+  background: var(--bg); color: var(--text); outline: none;
+}
+.filter-bar input { flex: 1; min-width: 200px; }
+.filter-bar input:focus, .filter-bar select:focus { border-color: var(--accent); }
+
+/* PRODUCTS */
+.products-wrap { padding: 2.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--text); }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+.card-img {
+  width: 100%; height: 210px;
+  background: linear-gradient(135deg, #f5e6d3, #f0d0b0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; overflow: hidden; position: relative;
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-img .lock-badge {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(0,0,0,0.55); color: white;
+  padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;
+}
+
+.card-body { padding: 1.1rem 1.25rem 1.4rem; }
+.card-cat {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--accent); background: var(--accent-light);
+  padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px;
+}
+.card-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 6px; line-height: 1.4; }
+.card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-price { font-size: 1.3rem; font-weight: 600; color: var(--accent); }
+
+/* RECIPE LOCKED */
+.recipe-locked {
+  background: var(--accent-light); border: 1px dashed var(--accent2);
+  border-radius: var(--r-sm); padding: 12px 14px; margin-top: 10px;
+  font-size: 0.82rem; color: var(--accent); text-align: center;
+}
+
+/* MODAL */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); z-index: 200;
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--surface); border-radius: var(--r);
+  padding: 2rem; width: 100%; max-width: 500px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.15);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.modal-head h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+.close-x {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); background: none;
+  cursor: pointer; font-size: 1rem; color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+}
+.close-x:hover { background: var(--bg); }
+
+/* FORMS */
+.fg { margin-bottom: 1.1rem; }
+.fg label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 0.9rem;
+  background: var(--bg); color: var(--text); outline: none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--accent); }
+.fg textarea { resize: vertical; min-height: 100px; }
+.err { color: #A32D2D; font-size: 0.82rem; margin-top: 6px; display: none; }
+.divider { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; position: relative; }
+.divider::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--border); }
+.divider span { background: var(--surface); padding: 0 10px; position: relative; }
+
+/* RECIPE MODAL */
+.recipe-content { background: var(--bg); border-radius: var(--r-sm); padding: 1.25rem; }
+.recipe-content h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.75rem; color: var(--accent); }
+.recipe-content p { font-size: 0.9rem; line-height: 1.8; white-space: pre-wrap; color: var(--text); }
+.recipe-unlocked-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--green-light); color: var(--green);
+  padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ADMIN */
+.admin-wrap { display: flex; min-height: calc(100vh - 64px); }
+.sidebar {
+  width: 220px; background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 1rem; flex-shrink: 0;
+}
+.sidebar-lbl {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--muted); text-transform: uppercase;
+  padding: 0 10px; margin: 1.25rem 0 0.5rem;
+}
+.sidebar-lbl:first-child { margin-top: 0; }
+.sl {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: var(--r-sm);
+  font-size: 0.88rem; color: var(--muted);
+  cursor: pointer; transition: all 0.15s;
+  border: none; background: none; width: 100%;
+  text-align: left; font-family: inherit;
+}
+.sl:hover, .sl.on { background: var(--accent-light); color: var(--accent); }
+.admin-main { flex: 1; padding: 2rem; }
+.admin-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+.admin-hd h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 1.1rem; }
+.stat-l { font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+.stat-v { font-size: 1.9rem; font-weight: 700; color: var(--accent); }
+
+.tbl-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 11px 16px; font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; background: var(--bg); border-bottom: 1px solid var(--border); }
+td { padding: 12px 16px; font-size: 0.88rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+.td-actions { display: flex; gap: 6px; }
+.icon-btn {
+  width: 32px; height: 32px; border-radius: 6px;
+  border: 1px solid var(--border); background: none;
+  cursor: pointer; font-size: 0.9rem; transition: all 0.15s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn:hover { background: var(--bg); }
+.icon-btn.del:hover { background: #FCEBEB; border-color: #F09595; }
+
+/* USERS TABLE */
+.user-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent-light); color: var(--accent);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; margin-right: 8px;
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--green); color: white;
+  padding: 12px 20px; border-radius: var(--r-sm);
+  font-size: 0.88rem; box-shadow: var(--shadow);
+  transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 500;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* PAYMENT MODAL */
+.pay-header {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  margin: -2rem -2rem 1.5rem; padding: 1.25rem 2rem;
+  border-radius: var(--r) var(--r) 0 0;
+}
+.pay-header .viapi-logo {
+  font-size: 1.1rem; font-weight: 800; letter-spacing: -0.5px;
+  color: white;
+}
+.pay-header .viapi-logo span { color: #6c63ff; }
+.pay-header .pay-secure {
+  margin-left: auto; display: flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; color: rgba(255,255,255,0.6);
+}
+.pay-product-row {
+  background: var(--bg); border-radius: var(--r-sm);
+  padding: 12px 14px; display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+.pay-product-name { font-size: 0.9rem; font-weight: 600; }
+.pay-product-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+.pay-amount { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.card-number-wrap { position: relative; }
+.card-number-wrap .card-brands {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  display: flex; gap: 4px;
+}
+.card-brand {
+  width: 32px; height: 20px; border-radius: 3px;
+  background: #e8e8e8; display: flex; align-items: center;
+  justify-content: center; font-size: 0.6rem; font-weight: 700;
+  color: #555;
+}
+.card-brand.visa { background: #1a1f71; color: white; }
+.card-brand.mc { background: #eb001b; color: white; }
+.pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pay-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+.pay-total-row {
+  display: flex; justify-content: space-between;
+  font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem;
+}
+.btn-pay {
+  background: linear-gradient(135deg, #6c63ff, #4a90e2);
+  color: white; border: none; width: 100%;
+  padding: 14px; border-radius: var(--r-sm);
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-pay:hover { background: linear-gradient(135deg, #5a52e0, #357abd); transform: translateY(-1px); }
+.btn-pay:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.pay-footer {
+  text-align: center; margin-top: 1rem;
+  font-size: 0.75rem; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.pay-success {
+  text-align: center; padding: 1.5rem 0;
+}
+.pay-success .success-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--green-light); color: var(--green);
+  font-size: 2rem; display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 1rem;
+}
+.pay-success h3 { font-family: 'Playfair Display', serif; margin-bottom: 0.4rem; }
+.pay-success p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
+.loading-dots { display: inline-flex; gap: 4px; }
+.loading-dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: white; animation: bounce 1s infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+/* MY RECIPES */
+.my-recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr)); gap: 1.25rem; }
+.recipe-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+}
+.recipe-card-head {
+  background: linear-gradient(135deg, var(--accent-light), #fde8d0);
+  padding: 1.25rem; display: flex; align-items: center; gap: 12px;
+}
+.recipe-card-body { padding: 1rem 1.25rem 1.25rem; }
+.recipe-preview { font-size: 0.84rem; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+
+/* EMPTY */
+.empty { text-align: center; padding: 5rem 2rem; color: var(--muted); }
+.empty-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+@media (max-width: 640px) {
+  header { padding: 0 1rem; }
+  .hero h1 { font-size: 2rem; }
+  .products-wrap { padding: 1.5rem 1rem; }
+  .sidebar { display: none; }
+  .admin-main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">🍰 სამზარეულო</span>
+  <div class="header-right" id="hdr"></div>
+</header>
+
+<!-- HOME -->
+<div id="pg-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">✨ გადახდის შემდეგ სრული რეცეფტი</div>
+    <h1>გემრიელი დესერტები</h1>
+    <p>შეიძინეთ ჩვენი ავტორული რეცეფტები და მოამზადეთ სახლში უგემრიელესი ნამცხვრები</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="scrollToProducts()">🍰 რეცეფტები</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" id="s-search" placeholder="🔍  მოძებნეთ რეცეფტი..." oninput="renderProducts()">
+    <select id="s-cat" onchange="renderProducts()">
+      <option value="">ყველა კატეგორია</option>
+    </select>
+  </div>
+
+  <div class="products-wrap">
+    <div class="section-title">ჩვენი რეცეფტები</div>
+    <div class="products-grid" id="prod-grid"></div>
+    <div class="empty" id="prod-empty" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <p>რეცეფტი ვერ მოიძებნა</p>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.83rem;background:var(--surface);">
+    © 2024 სამზარეულო — ყველა უფლება დაცულია
+  </footer>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="pg-adminlogin" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>⚙️ ადმინი</h2>
+      <p class="sub">ადმინ პანელში შესასვლელად</p>
+      <div class="fg"><label>მომხმარებელი</label><input type="text" id="al-user" value="admin"></div>
+      <div class="fg"><label>პაროლი</label><input type="password" id="al-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()">
+        <p class="err" id="al-err">❌ არასწორი მონაცემები</p>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="adminLogin()">შესვლა</button>
+      <div style="margin-top:1rem;text-align:center;"><button class="btn btn-sm" onclick="showPage('home')">← მთავარი</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="pg-admin" class="page">
+  <div class="admin-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-lbl">მართვა</div>
+      <button class="sl on" id="sl-products" onclick="aSection('products',this)">🍰 რეცეფტები</button>
+      <button class="sl" id="sl-users" onclick="aSection('users',this)">👥 მომხმარებლები</button>
+      <button class="sl" id="sl-cats" onclick="aSection('cats',this)">🏷️ კატეგორიები</button>
+      <div class="sidebar-lbl">სხვა</div>
+      <button class="sl" onclick="showPage('home')">🌿 საიტი</button>
+      <button class="sl" onclick="adminLogout()">🚪 გასვლა</button>
+    </aside>
+    <main class="admin-main">
+
+      <!-- PRODUCTS -->
+      <div id="a-products">
+        <div class="admin-hd">
+          <h2>🍰 რეცეფტები</h2>
+          <button class="btn btn-primary" onclick="openAddProd()">+ რეცეფტის დამატება</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-l">სულ რეცეფტი</div><div class="stat-v" id="st-total">0</div></div>
+          <div class="stat"><div class="stat-l">კატეგორია</div><div class="stat-v" id="st-cats">0</div></div>
+          <div class="stat"><div class="stat-l">მომხმარებელი</div><div class="stat-v" id="st-users">0</div></div>
+          <div class="stat"><div class="stat-l">შეძენილი</div><div class="stat-v" id="st-purchases">0</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>სახელი</th><th>კატეგორია</th><th>ფასი</th><th>შეძენა</th><th>მოქმედება</th></tr></thead>
+          <tbody id="a-prod-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="a-users" style="display:none">
+        <div class="admin-hd"><h2>👥 მომხმარებლები</h2></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>სახელი</th><th>ელ-ფოსტა</th><th>შეძენილი</th><th>რეგისტრაცია</th></tr></thead>
+          <tbody id="a-users-body"></tbody></table>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div id="a-cats" style="display:none">
+        <div class="admin-hd"><h2>🏷️ კატეგორიები</h2>
+          <button class="btn btn-primary" onclick="openAddCat()">+ კატეგორია</button>
+        </div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>კატეგორია</th><th>რეცეფტები</th><th>მოქმედება</th></tr></thead>
+          <tbody id="a-cats-body"></tbody></table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (VIAPI) -->
+<div class="overlay" id="pay-modal">
+  <div class="modal" style="max-width:460px;" id="pay-modal-inner">
+
+    <!-- PAYMENT FORM -->
+    <div id="pay-form-view">
+      <div class="pay-header">
+        <div class="viapi-logo">via<span>pi</span></div>
+        <div class="pay-secure">🔒 დაშიფრული გადახდა</div>
+      </div>
+
+      <div class="pay-product-row">
+        <div>
+          <div class="pay-product-name" id="pay-prod-name">—</div>
+          <div class="pay-product-sub">📖 სრული რეცეფტი — ერთჯერადი გადახდა</div>
+        </div>
+        <div class="pay-amount" id="pay-prod-price">—</div>
+      </div>
+
+      <div class="fg">
+        <label>ბარათის ნომერი</label>
+        <div class="card-number-wrap">
+          <input type="text" id="pay-card-num" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNum(this)" style="padding-right:90px">
+          <div class="card-brands">
+            <div class="card-brand visa">VISA</div>
+            <div class="card-brand mc">MC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pay-row">
+        <div class="fg">
+          <label>ვადა</label>
+          <input type="text" id="pay-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+        </div>
+        <div class="fg">
+          <label>CVV</label>
+          <input type="text" id="pay-cvv" placeholder="•••" maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>ბარათის მფლობელი</label>
+        <input type="text" id="pay-holder" placeholder="სახელი გვარი ბარათზე">
+      </div>
+
+      <hr class="pay-divider">
+
+      <div class="pay-total-row">
+        <span>სულ გადასახდელი:</span>
+        <span id="pay-total">—</span>
+      </div>
+
+      <p class="err" id="pay-err" style="display:none;margin-bottom:12px;font-size:0.85rem;">❌ გთხოვთ შეავსოთ ყველა ველი სწორად</p>
+
+      <button class="btn-pay" id="pay-btn" onclick="processPayment()">
+        🔒 გადახდა
+      </button>
+
+      <div class="pay-footer">
+        <span>🔐</span>
+        <span>SSL დაშიფვრა · Viapi Payment Gateway · PCI DSS</span>
+      </div>
+    </div>
+
+    <!-- PROCESSING -->
+    <div id="pay-processing-view" style="display:none;text-align:center;padding:2.5rem 1rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">💳</div>
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:0.5rem;">მუშავდება...</h3>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;">გთხოვთ დაელოდოთ</p>
+      <div class="loading-dots">
+        <span style="background:var(--accent)"></span>
+        <span style="background:var(--accent)"></span>
+        <span style="background:var(--accent)"></span>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="pay-success-view" class="pay-success" style="display:none;">
+      <div class="success-icon">✅</div>
+      <h3>გადახდა წარმატებულია!</h3>
+      <p>თქვენი რეცეფტი განბლოკილია. გამარჯობა გემრიელ სამზარეულოს!</p>
+      <button class="btn btn-green btn-full" id="pay-open-recipe-btn" onclick="openPaidRecipe()">📖 რეცეფტის ნახვა</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD/EDIT PRODUCT MODAL -->
+<div class="overlay" id="prod-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="pm-title">რეცეფტის დამატება</h3>
+      <button class="close-x" onclick="closeModal('prod-modal')">✕</button>
+    </div>
+    <div class="fg"><label>სახელი *</label><input type="text" id="pm-name" placeholder="ნამცხვრის სახელი"></div>
+    <div class="fg"><label>კატეგორია *</label><select id="pm-cat"></select></div>
+    <div class="fg"><label>ფასი (₾) *</label><input type="number" id="pm-price" placeholder="0.00" min="0" step="0.01"></div>
+    <div class="fg"><label>მოკლე აღწერა (საჯარო)</label><textarea id="pm-desc" placeholder="მოკლე აღწერა — ყველა ნახავს..."></textarea></div>
+    <div class="fg"><label>სრული რეცეფტი 🔒 (მხოლოდ შეძენის შემდეგ)</label><textarea id="pm-recipe" style="min-height:160px" placeholder="ინგრედიენტები:&#10;- 200გ ფქვილი&#10;- 3 კვერცხი&#10;...&#10;&#10;მომზადება:&#10;1. ..."></textarea></div>
+    <div class="fg"><label>სურათის URL (სურვილისამებრ)</label><input type="url" id="pm-img" placeholder="https://..."></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:1rem;">
+      <button class="btn" onclick="closeModal('prod-modal')">გაუქმება</button>
+      <button class="btn btn-primary" onclick="saveProd()">შენახვა</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD CATEGORY MODAL -->
+<div class="overlay" id="cat-modal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <h3>კატეგორიის დამატება</h3>
+      <button class="close-x" onclick="closeModal('cat-modal')">✕</button>
+    </div>
+    <div class="fg"><label>სახელი *</label><input type="text" id="cm-name" placeholder="მაგ: ნამცხვრები"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('cat-modal')">გაუქმება</button>
+      <button class="btn btn-primary" onclick="saveCat()">შენახვა</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPE VIEW MODAL -->
+<div class="overlay" id="recipe-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="rv-title">რეცეფტი</h3>
+      <button class="close-x" onclick="closeModal('recipe-modal')">✕</button>
+    </div>
+    <div id="rv-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATA ============
+const ADMIN_CREDS = { user:'admin', pass:'admin123' };
+
+const DEFAULT = {
+  products:[
+    {id:1,name:'შოკოლადის ფონდანი',cat:'ნამცხვრები',price:12,desc:'კრემოვანი შოკოლადის გული ოქროსფერი გარსით. უგემრიელესი თბილ-თბილი.',recipe:'🍫 ინგრედიენტები (4 პორცია):\n- 200გ შავი შოკოლადი\n- 100გ კარაქი\n- 3 კვერცხი + 3 გული\n- 80გ შაქარი\n- 40გ ფქვილი\n\n📋 მომზადება:\n1. შოკოლადი და კარაქი გადაადნეთ ორმაგ კოჭლზე\n2. კვერცხები შაქართან ერთად ათქვიფეთ\n3. შეურიეთ შოკოლადს\n4. დაამატეთ ფქვილი\n5. ჩაასხით ფორმებში, გამოაცხვეთ 200°C-ზე 10 წუთი\n\n💡 რჩევა: შუა ნახევრად ნედლი უნდა დარჩეს!',img:'',emoji:'🍫'},
+    {id:2,name:'ტირამისუ',cat:'კრემი',price:15,desc:'კლასიკური იტალიური ტირამისუ მასკარპონეს კრემით და ყავის არომატით.',recipe:'☕ ინგრედიენტები (6 პორცია):\n- 500გ მასკარპონე\n- 4 კვერცხი\n- 100გ შაქარი\n- 300მლ ყავა (გაცივებული)\n- 200გ სავოიარდი\n- კაკაო გასაყრელად\n\n📋 მომზადება:\n1. გულები შაქართან ათქვიფეთ\n2. შეუზილეთ მასკარპონე\n3. ცილები ათქვიფეთ მჭიდრო ქაფამდე\n4. ნელ-ნელა შეურიეთ კრემს\n5. სავოიარდი ყავაში ჩაალბეთ\n6. ჩამოაწყვეთ ფენებად\n7. 4 საათი მაცივარში\n8. მიწოდებამდე კაკაო გაყარეთ',img:'',emoji:'☕'},
+    {id:3,name:'მარწყვის ჩიზქეიქი',cat:'ჩიზქეიქი',price:18,desc:'ნაზი ნაღების ყველის კრემი ახალი მარწყვის სოუსით. ცხობის გარეშე!',recipe:'🍓 ინგრედიენტები:\n- 300გ ნაღების ყველი\n- 200მლ ნაღები (35%)\n- 80გ შაქრის ფხვნილი\n- 200გ პეჭუჭი\n- 80გ კარაქი\n- 300გ მარწყვი\n- 2 სტ.კ. შაქარი (სოუსისთვის)\n\n📋 მომზადება:\n1. პეჭუჭი დაფქვიეთ, კარაქი გაადნეთ და შეურიეთ\n2. ფორმის ძირზე მოაფინეთ, მაცივარში 30 წუთი\n3. ყველი შაქრის ფხვნილთან ათქვიფეთ\n4. ნაღები ცალკე ათქვიფეთ, შეურიეთ\n5. ფორმაში ჩაასხით\n6. მარწყვი შაქართან გახარშეთ — ეს სოუსია\n7. 4+ საათი მაცივარში\n8. სოუსი გადაასხით მიწოდებამდე',img:'',emoji:'🍓'},
+  ],
+  categories:['ნამცხვრები','კრემი','ჩიზქეიქი','ქუქი','ტარტი'],
+  users:[],
+  purchases:[],
+  nextId:4
+};
+
+function db() {
+  try { const d=localStorage.getItem('bake_db'); return d?JSON.parse(d):DEFAULT; }
+  catch { return DEFAULT; }
+}
+function save(d) { localStorage.setItem('bake_db',JSON.stringify(d)); }
+if(!localStorage.getItem('bake_db')) save(DEFAULT);
+
+// ============ SESSION ============
+// No login needed — purchases tracked by localStorage
+let session = null; // kept for admin compatibility
+
+function setSession(u) {
+  session = u;
+  if(u) sessionStorage.setItem('bake_sess',JSON.stringify(u));
+  else sessionStorage.removeItem('bake_sess');
+  renderHeader();
+}
+
+function renderHeader() {
+  const h = document.getElementById('hdr');
+  if(session?.isAdmin) {
+    h.innerHTML=`<span style="font-size:.85rem;color:var(--muted)">⚙️ ადმინი</span>
+    <button class="btn btn-sm" onclick="showPage('home')">🌿 საიტი</button>
+    <button class="btn btn-sm" onclick="adminLogout()">გასვლა</button>`;
+  } else {
+    h.innerHTML=`<button class="btn btn-sm" onclick="showPage('home')">🏠 მთავარი</button>`;
+  }
+}
+
+// ============ NAV ============
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('pg-'+p).classList.add('active');
+  if(p==='home') renderProducts();
+  if(p==='admin') renderAdmin();
+  window.scrollTo(0,0);
+}
+
+function scrollToProducts() {
+  document.querySelector('.products-wrap').scrollIntoView({behavior:'smooth'});
+}
+
+// ============ LOCAL PURCHASES (no login needed) ============
+function getLocalPurchases() {
+  try { return JSON.parse(localStorage.getItem('bake_purchases')||'[]'); } catch { return []; }
+}
+function saveLocalPurchase(prodId) {
+  const p = getLocalPurchases();
+  if(!p.includes(prodId)) { p.push(prodId); localStorage.setItem('bake_purchases',JSON.stringify(p)); }
+}
+function hasPurchased(prodId) {
+  return getLocalPurchases().includes(prodId);
+}
+
+// ============ PAYMENT MODAL ============
+let payTargetId = null;
+
+function openPayModal(id) {
+  const d = db();
+  const p = d.products.find(x=>x.id===id);
+  if(!p) return;
+  payTargetId = id;
+
+  // reset modal state
+  document.getElementById('pay-form-view').style.display='block';
+  document.getElementById('pay-processing-view').style.display='none';
+  document.getElementById('pay-success-view').style.display='none';
+  document.getElementById('pay-err').style.display='none';
+  document.getElementById('pay-card-num').value='';
+  document.getElementById('pay-expiry').value='';
+  document.getElementById('pay-cvv').value='';
+  document.getElementById('pay-holder').value='';
+  document.getElementById('pay-btn').disabled=false;
+  document.getElementById('pay-btn').innerHTML='🔒 გადახდა';
+
+  document.getElementById('pay-prod-name').textContent = p.name;
+  document.getElementById('pay-prod-price').textContent = '₾'+p.price.toFixed(2);
+  document.getElementById('pay-total').textContent = '₾'+p.price.toFixed(2);
+
+  openModal('pay-modal');
+}
+
+function formatCardNum(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function formatExpiry(el) {
+  let v = el.value.replace(/\D/g,'');
+  if(v.length>=3) v = v.substring(0,2)+'/'+v.substring(2,4);
+  el.value = v;
+}
+
+function processPayment() {
+  const num = document.getElementById('pay-card-num').value.replace(/\s/g,'');
+  const exp = document.getElementById('pay-expiry').value;
+  const cvv = document.getElementById('pay-cvv').value;
+  const holder = document.getElementById('pay-holder').value.trim();
+  const err = document.getElementById('pay-err');
+
+  if(num.length<16 || exp.length<5 || cvv.length<3 || !holder) {
+    err.style.display='block'; return;
+  }
+  err.style.display='none';
+
+  // Show processing
+  document.getElementById('pay-form-view').style.display='none';
+  document.getElementById('pay-processing-view').style.display='block';
+
+  // Simulate payment processing (2 seconds)
+  setTimeout(()=>{
+    document.getElementById('pay-processing-view').style.display='none';
+    document.getElementById('pay-success-view').style.display='block';
+
+    // Save purchase locally + to db
+    saveLocalPurchase(payTargetId);
+    const d = db();
+    if(!d.purchases.find(x=>x.prodId===payTargetId)) {
+      d.purchases.push({userId:'guest_'+Date.now(),prodId:payTargetId,date:new Date().toLocaleDateString('ka')});
+      save(d);
+    }
+    renderProducts();
+  }, 2000);
+}
+
+function openPaidRecipe() {
+  closeModal('pay-modal');
+  setTimeout(()=>viewRecipe(payTargetId),200);
+}
+
+// ============ PUBLIC ============
+const EMOJIS = {'ნამცხვრები':'🎂','კრემი':'🍮','ჩიზქეიქი':'🍰','ქუქი':'🍪','ტარტი':'🥧'};
+
+function renderProducts() {
+  const d = db();
+  const q = document.getElementById('s-search')?.value.toLowerCase()||'';
+  const cat = document.getElementById('s-cat')?.value||'';
+
+  // update category filter
+  const sel = document.getElementById('s-cat');
+  if(sel) {
+    const cur = sel.value;
+    sel.innerHTML='<option value="">ყველა კატეგორია</option>';
+    d.categories.forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c;o.textContent=c;if(c===cur)o.selected=true;
+      sel.appendChild(o);
+    });
+  }
+
+  let list = d.products.filter(p=>{
+    return (!q||(p.name+p.desc).toLowerCase().includes(q)) && (!cat||p.cat===cat);
+  });
+
+  const grid = document.getElementById('prod-grid');
+  const empty = document.getElementById('prod-empty');
+  grid.innerHTML='';
+  if(!list.length){empty.style.display='block';return;}
+  empty.style.display='none';
+
+  list.forEach(p=>{
+    const emoji = p.emoji || EMOJIS[p.cat]||'🍰';
+    const purchased = hasPurchased(p.id);
+    grid.innerHTML+=`
+    <div class="card">
+      <div class="card-img">
+        ${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.parentElement.innerHTML='${emoji}'">`:`<span>${emoji}</span>`}
+        ${!purchased?`<span class="lock-badge">🔒 შეიძინე</span>`:''}
+        ${purchased?`<span class="lock-badge" style="background:rgba(44,95,46,0.8)">✅ შეძენილი</span>`:''}
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${p.cat}</span>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc||'აღწერა არ არის'}</div>
+        <div class="card-footer">
+          <span class="card-price">₾${p.price.toFixed(2)}</span>
+          ${purchased
+            ? `<button class="btn btn-sm btn-green" onclick="viewRecipe(${p.id})">📖 რეცეფტი</button>`
+            : `<button class="btn btn-sm btn-primary" onclick="openPayModal(${p.id})">💳 შეძენა</button>`
+          }
+        </div>
+        ${!purchased?`<div class="recipe-locked">🔒 გადახდის შემდეგ გამოჩნდება სრული რეცეფტი</div>`:''}
+      </div>
+    </div>`;
+  });
+}
+
+function buyRecipe(id) {
+  openPayModal(id);
+}
+
+function viewRecipe(id) {
+  const d = db();
+  const p = d.products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('rv-title').textContent = p.name+' — სრული რეცეფტი';
+  document.getElementById('rv-body').innerHTML=`
+    <div class="recipe-unlocked-badge">✅ შეძენილი რეცეფტი</div>
+    <div class="recipe-content">
+      <h4>📋 სრული რეცეფტი</h4>
+      <p>${p.recipe||'რეცეფტი ჯერ არ არის დამატებული'}</p>
+    </div>`;
+  openModal('recipe-modal');
+}
+
+// ============ ADMIN ============
+function adminLogin() {
+  const u=document.getElementById('al-user').value.trim();
+  const p=document.getElementById('al-pass').value.trim();
+  if(u===ADMIN_CREDS.user&&p===ADMIN_CREDS.pass) {
+    document.getElementById('al-err').style.display='none';
+    setSession({name:'ადმინი',isAdmin:true});
+    showPage('admin');
+  } else {
+    document.getElementById('al-err').style.display='block';
+  }
+}
+
+function adminLogout() { setSession(null); showPage('home'); }
+
+function aSection(s,btn) {
+  ['products','users','cats'].forEach(x=>document.getElementById('a-'+x).style.display='none');
+  document.getElementById('a-'+s).style.display='block';
+  document.querySelectorAll('.sl').forEach(x=>x.classList.remove('on'));
+  btn.classList.add('on');
+  if(s==='users') renderUsersTable();
+  if(s==='cats') renderCatsTable();
+  if(s==='products') renderAdmin();
+}
+
+function renderAdmin() {
+  const d=db();
+  document.getElementById('st-total').textContent=d.products.length;
+  document.getElementById('st-cats').textContent=d.categories.length;
+  document.getElementById('st-users').textContent=d.users.length;
+  document.getElementById('st-purchases').textContent=d.purchases.length;
+  const tb=document.getElementById('a-prod-body');
+  tb.innerHTML='';
+  d.products.forEach(p=>{
+    const cnt=d.purchases.filter(x=>x.prodId===p.id).length;
+    tb.innerHTML+=`<tr>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.cat}</td>
+      <td>₾${p.price.toFixed(2)}</td>
+      <td>${cnt}x</td>
+      <td><div class="td-actions">
+        <button class="icon-btn" onclick="openEditProd(${p.id})">✏️</button>
+        <button class="icon-btn del" onclick="deleteProd(${p.id})">🗑️</button>
+      </div></td>
+    </tr>`;
+  });
+}
+
+function renderUsersTable() {
+  const d=db();
+  const tb=document.getElementById('a-users-body');
+  tb.innerHTML='';
+  if(!d.users.length){tb.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:2rem">მომხმარებელი ჯერ არ არის</td></tr>';return;}
+  d.users.forEach(u=>{
+    const cnt=d.purchases.filter(x=>x.userId===u.id).length;
+    const initials=u.name.split(' ').map(x=>x[0]).join('').substring(0,2).toUpperCase();
+    tb.innerHTML+=`<tr>
+      <td><span class="user-avatar">${initials}</span>${u.name}</td>
+      <td>${u.email}</td>
+      <td>${cnt} რეცეფტი</td>
+      <td>${u.date||'—'}</td>
+    </tr>`;
+  });
+}
+
+function renderCatsTable() {
+  const d=db();
+  const tb=document.getElementById('a-cats-body');
+  tb.innerHTML='';
+  d.categories.forEach(c=>{
+    const cnt=d.products.filter(p=>p.cat===c).length;
+    tb.innerHTML+=`<tr>
+      <td>${EMOJIS[c]||'🍽️'} ${c}</td>
+      <td>${cnt}</td>
+      <td><button class="icon-btn del" onclick="deleteCat('${c}')">🗑️</button></td>
+    </tr>`;
+  });
+}
+
+// ============ PRODUCT CRUD ============
+let editId=null;
+
+function openAddProd() {
+  editId=null;
+  document.getElementById('pm-title').textContent='რეცეფტის დამატება';
+  ['pm-name','pm-price','pm-desc','pm-recipe','pm-img'].forEach(id=>document.getElementById(id).value='');
+  populateCatSel();
+  openModal('prod-modal');
+}
+
+function openEditProd(id) {
+  const d=db();
+  const p=d.products.find(x=>x.id===id);
+  if(!p) return;
+  editId=id;
+  document.getElementById('pm-title').textContent='რეცეფტის რედაქტირება';
+  document.getElementById('pm-name').value=p.name;
+  document.getElementById('pm-price').value=p.price;
+  document.getElementById('pm-desc').value=p.desc||'';
+  document.getElementById('pm-recipe').value=p.recipe||'';
+  document.getElementById('pm-img').value=p.img||'';
+  populateCatSel(p.cat);
+  openModal('prod-modal');
+}
+
+function populateCatSel(sel) {
+  const d=db();
+  const s=document.getElementById('pm-cat');
+  s.innerHTML='';
+  d.categories.forEach(c=>{
+    const o=document.createElement('option');
+    o.value=c;o.textContent=c;if(c===sel)o.selected=true;
+    s.appendChild(o);
+  });
+}
+
+function saveProd() {
+  const name=document.getElementById('pm-name').value.trim();
+  const price=parseFloat(document.getElementById('pm-price').value);
+  if(!name||isNaN(price)){toast('⚠️ სახელი და ფასი სავალდებულოა','err');return;}
+  const d=db();
+  const prod={
+    id:editId||d.nextId++,
+    name,
+    cat:document.getElementById('pm-cat').value,
+    price,
+    desc:document.getElementById('pm-desc').value.trim(),
+    recipe:document.getElementById('pm-recipe').value.trim(),
+    img:document.getElementById('pm-img').value.trim(),
+    emoji:EMOJIS[document.getElementById('pm-cat').value]||'🍰'
+  };
+  if(editId){const i=d.products.findIndex(x=>x.id===editId);d.products[i]=prod;}
+  else d.products.push(prod);
+  save(d);
+  closeModal('prod-modal');
+  renderAdmin();
+  toast(editId?'✅ განახლდა':'✅ დაემატა');
+}
+
+function deleteProd(id) {
+  if(!confirm('წაიშალოს?')) return;
+  const d=db();
+  d.products=d.products.filter(x=>x.id!==id);
+  save(d);renderAdmin();toast('🗑️ წაიშალა');
+}
+
+function openAddCat(){document.getElementById('cm-name').value='';openModal('cat-modal');}
+
+function saveCat() {
+  const name=document.getElementById('cm-name').value.trim();
+  if(!name){toast('⚠️ შეიყვანეთ სახელი','err');return;}
+  const d=db();
+  if(d.categories.includes(name)){toast('⚠️ უკვე არსებობს','err');return;}
+  d.categories.push(name);save(d);
+  closeModal('cat-modal');renderCatsTable();toast('✅ კატეგორია დაემატა');
+}
+
+function deleteCat(name) {
+  if(!confirm('წაიშალოს "'+name+'"?')) return;
+  const d=db();
+  d.categories=d.categories.filter(c=>c!==name);
+  save(d);renderCatsTable();toast('🗑️ წაიშალა');
+}
+
+// ============ UTILS ============
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+function toast(msg,type) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=type==='err'?'#A32D2D':'var(--green)';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function checkHash(){
+  if(window.location.hash==='#admin'){
+    history.replaceState(null,'',window.location.pathname);
+    showPage('adminlogin');
+  }
+}
+window.addEventListener('hashchange',checkHash);
+
+// INIT
+renderHeader();
+renderProducts();
+checkHash();
+</script>
+</body>
+</html>
